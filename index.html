@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-2E561F2422"></script>
+		<script>
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){dataLayer.push(arguments);}
+		  gtag('js', new Date());
+		  gtag('config', 'G-2E561F2422');
+		</script>
+		<!--
+		************************************************
+		The script above is for google analytics.
+		You'll want to remove that if you use this page.
+		************************************************
+		-->
+		<title>Emoji Match</title>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<script src="https://d3js.org/d3.v4.min.js"></script>
+		<script src="emojis.js"></script>
+		<link rel="preconnect" href="https://fonts.gstatic.com">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500&display=swap">
+		<link rel="stylesheet" type="text/css" href="style.css">
+	</head>
+	<body>
+		<div id="container">
+			<div id="header">
+				<div id="help">
+					&nbsp;
+				</div>
+			</div>
+			<div id="content">
+				<div id="answers">
+					<div id="answers_container">
+						<div id="card_container">
+						</div>
+						<div id="different_targets">
+							<div class="mini_button" onmousedown="newTargetEmojiSet()">
+								New Set
+							</div>
+							<!--<div class="mini_button" onmousedown="showAllEmojis()">
+								Debug!
+							</div>-->
+						</div>
+						<div id="restart" style="display:none">
+							<div class="mini_button" onmousedown="startGame()">New Game</div>
+						</div>
+					</div>
+				</div>
+				<div id="clues">
+					<div id="clues_container">
+						<div id="next" class="button" style="display: none" onmousedown="clickCommitTargetEmoji()">Next</div>
+						<div id="start" class="button" style="display: none" onmousedown="clickStartGame()">Start</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="cover">
+			<div id="background">
+			</div>
+			<div id="about">
+				<h1>Emoji Match</h1>
+				<p>This is a game for 2+&nbsp;players,<br>where one person secretly chooses an emoji, then everyone else works together to figure out what it is.</p>
+				<p id="phoneHelp">If you are playing on a phone/tablet, it is recommended to use landscape mode.</p>
+				<p id="startAbout">Start by choosing one person to be <em>Player&nbsp;1</em>. Everyone else is a <em>Guesser</em>.</p>
+				<div id="cancelAbout" class="mini_button" onmousedown="hideAbout()">Let's Play!</div>
+				
+			</div>
+			<div id="options">
+				<h1>Options</h1>
+				<table>
+					<tr>
+						<td colspan="2">
+							<p>
+								Target Emojis
+								<br>
+								<select id="target_emoji_count" onchange="updateCategoryList()">
+									<option value="2">2</option>
+									<option value="3">3</option>
+									<option value="4">4</option>
+									<option value="5">5</option>
+									<option value="6">6</option>
+									<option value="7">7</option>
+									<option value="8">8</option>
+									<option value="9">9</option>
+									<option value="10">10</option>
+								</select>
+							</p>
+							<p>
+								Clue Emojis
+								<br>
+								<select id="clue_emoji_count" onchange="updateCategoryList()">
+									<option value="2">2</option>
+									<option value="3">3</option>
+									<option value="4">4</option>
+									<option value="5">5</option>
+									<option value="6">6</option>
+									<option value="7">7</option>
+									<option value="8">8</option>
+									<option value="9">9</option>
+									<option value="10">10</option>
+								</select>
+							</p>
+							<div>
+								Emoji Category
+								<br>
+								<select id="category" onchange="showCategoryPreview()">
+								</select>
+								<br>
+								<div id="category_preview"></div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td class="left">
+							<div id="cancel" class="mini_button" onmousedown="optionsCancel()">Cancel</div>
+						</td>
+						<td class="right">
+							<div id="apply" class="mini_button" onmousedown="optionsApply()">Apply & Restart</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div id="i" onmousedown="showAbout()" title="About">
+			ℹ️
+		</div>
+		<div id="cog" onmousedown="showOptions()" title="Options">
+			⚙️
+		</div>
+		<script src="page.js"></script>
+	</body>
+</html>
